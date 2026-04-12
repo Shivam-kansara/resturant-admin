@@ -1,0 +1,93 @@
+<div class="container mt-3">
+
+  <h3>🛒 Your Cart</h3>
+
+  <div *ngIf="cartItems.length > 0; else emptyCart">
+
+    <!-- 🔥 USER SELECT DROPDOWN -->
+    <div class="mb-3">
+      <label class="fw-bold">Select User:</label>
+
+      <select [(ngModel)]="selectedUserId" class="form-control">
+        <option value="">-- Select User --</option>
+        <option *ngFor="let user of users" [value]="user.id">
+          {{ user.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="card mb-3 p-2"
+         *ngFor="let item of cartItems">
+
+      <div class="row align-items-center">
+
+        <!-- IMAGE -->
+        <div class="col-md-2">
+          <img [src]="item.imageUrl"
+               width="80"
+               height="80"
+               style="object-fit: cover;">
+        </div>
+
+        <!-- DETAILS -->
+        <div class="col-md-4">
+          <h5>{{ item.name }}</h5>
+          <p>₹ {{ item.price }}</p>
+        </div>
+
+        <!-- QUANTITY -->
+        <div class="col-md-3">
+
+          <button class="btn btn-danger btn-sm"
+                  (click)="cart.decreaseQty(item.id)">
+            -
+          </button>
+
+          <span class="mx-2 fw-bold">
+            {{ item.qty }}
+          </span>
+
+          <button class="btn btn-success btn-sm"
+                  (click)="cart.increaseQty(item.id)">
+            +
+          </button>
+
+        </div>
+
+        <!-- TOTAL -->
+        <div class="col-md-2">
+          <strong>
+            ₹ {{ item.price * item.qty }}
+          </strong>
+        </div>
+
+        <!-- REMOVE -->
+        <div class="col-md-1">
+          <button class="btn btn-dark btn-sm"
+                  (click)="cart.removeItem(item.id)">
+            ✕
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- GRAND TOTAL -->
+    <div class="alert alert-info">
+      <h5>Total: ₹ {{ total }}</h5>
+    </div>
+
+    <!-- 🔥 PLACE ORDER BUTTON -->
+    <button class="btn btn-success w-100 mt-2"
+            (click)="placeOrder()">
+      Place Order ✅
+    </button>
+
+  </div>
+
+  <ng-template #emptyCart>
+    <p class="text-danger">Cart is empty 🛒</p>
+  </ng-template>
+
+</div>

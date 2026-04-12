@@ -1,0 +1,108 @@
+<h3>Users</h3>
+
+<!-- ADD USER -->
+<h5>Add User</h5>
+
+<input [(ngModel)]="newUser.name" placeholder="Name" class="form-control mb-2">
+<input [(ngModel)]="newUser.email" placeholder="Email" class="form-control mb-2">
+
+<select [(ngModel)]="newUser.role" class="form-control mb-2">
+  <option value="user">User</option>
+  <option value="admin">Admin</option>
+</select>
+
+<button (click)="addUser()" class="btn btn-primary mb-3">
+  Add User
+</button>
+
+<table class="table table-bordered">
+
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Role</th>         <!-- 🔥 NEW -->
+    <th>Created At</th>   <!-- 🔥 NEW -->
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let user of users">
+
+    <td>{{ user.id }}</td>
+
+    <!-- NAME -->
+    <td>
+      <span *ngIf="editId !== user.id; else editName">
+        {{ user.name }}
+      </span>
+      <ng-template #editName>
+        <input [(ngModel)]="editUser.name" class="form-control">
+      </ng-template>
+    </td>
+
+    <!-- EMAIL -->
+    <td>
+      <span *ngIf="editId !== user.id; else editEmail">
+        {{ user.email }}
+      </span>
+      <ng-template #editEmail>
+        <input [(ngModel)]="editUser.email" class="form-control">
+      </ng-template>
+    </td>
+
+    <!-- 🔥 ROLE -->
+    <td>
+      <span *ngIf="editId !== user.id; else editRole"
+            class="badge bg-info text-dark">
+        {{ user.role || 'user' }}
+      </span>
+
+      <ng-template #editRole>
+        <select [(ngModel)]="editUser.role" class="form-control">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+      </ng-template>
+    </td>
+
+    <!-- 🔥 CREATED AT -->
+    <td>
+      {{ user.createdAt?.toDate() | date:'short' }}
+    </td>
+
+    <!-- ACTION -->
+    <td>
+
+      <ng-container *ngIf="editId !== user.id; else editButtons">
+
+        <button (click)="startEdit(user)"
+                class="btn btn-warning btn-sm me-2">
+          Edit
+        </button>
+
+        <button (click)="deleteUser(user.id)"
+                class="btn btn-danger btn-sm">
+          Delete
+        </button>
+
+      </ng-container>
+
+      <ng-template #editButtons>
+
+        <button (click)="updateUser()"
+                class="btn btn-success btn-sm me-2">
+          Save
+        </button>
+
+        <button (click)="cancelEdit()"
+                class="btn btn-secondary btn-sm">
+          Cancel
+        </button>
+
+      </ng-template>
+
+    </td>
+
+  </tr>
+
+</table>

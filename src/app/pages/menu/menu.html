@@ -1,0 +1,67 @@
+<div class="container mt-3">
+
+  <h3 class="mb-3">🍽️ Menu</h3>
+
+  <!-- 🛒 CART BUTTON -->
+  <div class="mb-3">
+    <a routerLink="/cart" class="btn btn-dark w-100">
+      Go to Cart 🛒
+    </a>
+  </div>
+
+  <div class="row">
+
+    <div class="col-md-3 mb-4" *ngFor="let item of menu">
+
+      <div class="card h-100 shadow-sm">
+
+        <!-- IMAGE -->
+        <img [src]="item.imageUrl"
+             class="card-img-top"
+             height="160"
+             style="object-fit: cover;">
+
+        <div class="card-body">
+
+          <!-- NAME -->
+          <h5 class="card-title">{{ item.name }}</h5>
+
+          <!-- CATEGORY -->
+          <p class="mb-1 text-muted">
+            Category: {{ item.category }}
+          </p>
+
+          <!-- PRICE -->
+          <h6 class="mb-2">₹ {{ item.price }}</h6>
+
+          <!-- AVAILABILITY -->
+          <p class="mb-2">
+            Status:
+            <span
+              [ngStyle]="{
+                'color': item.availability ? 'green' : 'red',
+                'font-weight': 'bold'
+              }">
+
+              {{ item.availability ? 'Available' : 'Not Available' }}
+
+            </span>
+          </p>
+
+          <!-- BUTTON -->
+          <button class="btn btn-primary w-100"
+                  (click)="addToCart(item)"
+                  [disabled]="!item.availability">
+
+            Add to Cart 🛒
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

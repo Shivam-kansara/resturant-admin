@@ -1,0 +1,85 @@
+<div class="container mt-3">
+
+  <h3>📦 Orders</h3>
+
+  <table class="table table-bordered">
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <!-- 🔥 MAIN ORDER ROW -->
+      <ng-container *ngFor="let order of orders">
+
+        <tr>
+          <td>{{ order.id }}</td>
+
+          <td>{{ getUserName(order.userId) }}</td>
+
+          <td>₹ {{ order.totalPrice }}</td>
+
+          <td>
+            <span
+              [ngClass]="order.status === 'completed' ? 'text-success' : 'text-warning'">
+              {{ order.status }}
+            </span>
+          </td>
+
+          <td>
+            <button (click)="toggleStatus(order)"
+                    class="btn btn-sm btn-primary">
+              Change Status
+            </button>
+          </td>
+        </tr>
+
+        <!-- 🔥 ORDER ITEMS (NEW ADD) -->
+        <tr>
+          <td colspan="5" style="background:#f9f9f9;">
+
+            <div *ngIf="order.items?.length > 0; else noItems">
+
+              <div *ngFor="let item of order.items"
+                   class="d-flex align-items-center mb-2 p-2 border rounded">
+
+                <!-- IMAGE -->
+                <img [src]="item.imageUrl"
+                     width="60"
+                     height="60"
+                     style="object-fit: cover; margin-right:10px; border-radius:6px;">
+
+                <!-- DETAILS -->
+                <div>
+                  <h6 class="mb-0">{{ item.name }}</h6>
+                  <small>
+                    ₹ {{ item.price }} × {{ item.qty }}
+                  </small>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- ❌ NO ITEMS -->
+            <ng-template #noItems>
+              <p class="text-danger mb-0">No items found ❌</p>
+            </ng-template>
+
+          </td>
+        </tr>
+
+      </ng-container>
+
+    </tbody>
+
+  </table>
+
+</div>

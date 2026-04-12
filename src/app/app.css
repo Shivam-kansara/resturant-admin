@@ -1,0 +1,23 @@
+div.d-flex > app-sidebar {
+  width: 200px;
+}
+
+.dark-mode {
+  background-color: #121212 !important;
+  color: white !important;
+}
+
+/* Navbar */
+.dark-mode .navbar {
+  background-color: #1e1e1e !important;
+}
+
+/* Sidebar */
+.dark-mode .bg-light {
+  background-color: #1e1e1e !important;
+}
+
+/* Links */
+.dark-mode .nav-link {
+  color: white !important;
+}

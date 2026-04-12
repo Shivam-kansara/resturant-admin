@@ -1,0 +1,30 @@
+
+.menu-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  background: #fff;
+}
+
+.menu-card:hover {
+  transform: scale(1.02);
+}
+
+/* 🍽️ PERFECT IMAGE FIX (NO CUT + GOOD LOOK) */
+.menu-img {
+  width: 100%;
+  height: 180px;
+
+  /* ✅ Option 1 (BEST BALANCED - recommended) */
+  object-fit: contain;
+
+  /* background fills empty space */
+  background: #f5f5f5;
+
+  /* center image nicely */
+  object-position: center;
+
+  display: block;
+  padding: 6px;
+}

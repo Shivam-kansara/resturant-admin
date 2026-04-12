@@ -1,1 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
+body.dark-mode {
+  background-color: #121212 !important;
+  color: white !important;
+}
+
+/* Navbar */
+body.dark-mode .navbar {
+  background-color: #1e1e1e !important;
+}
+
+/* Sidebar */
+body.dark-mode .bg-light {
+  background-color: #1e1e1e !important;
+}
+
+/* Links */
+body.dark-mode .nav-link {
+  color: white !important;
+}
