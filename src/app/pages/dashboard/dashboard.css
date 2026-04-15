@@ -1,0 +1,57 @@
+/* 🌟 PAGE */
+.dashboard-title {
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* 💳 STATS CARDS */
+.stat-card {
+  padding: 20px;
+  border-radius: 15px;
+  color: white;
+  text-align: center;
+  transition: 0.3s;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Colors */
+.users {
+  background: linear-gradient(135deg, #6f42c1, #9b59b6);  
+}
+
+.orders {
+  background: linear-gradient(135deg, #4e73df, #224abe);
+}
+
+.revenue {
+  background: linear-gradient(135deg, #1cc88a, #17a673);
+}
+
+.pending {
+  background: linear-gradient(135deg, #f6c23e, #dda20a);
+}
+
+/* 📊 CHART BOX */
+.chart-box {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);  
+  transition: 0.3s;
+}
+
+.chart-box:hover {
+  transform: scale(1.01);
+}
+
+/* Canvas fix */
+canvas {
+  max-height: 300px;
+}
+
+

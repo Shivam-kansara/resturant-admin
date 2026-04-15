@@ -1,57 +1,95 @@
 import { Component, OnInit, ChangeDetectorRef, NgZone } from '@angular/core';
-import { collection, onSnapshot, doc, updateDoc } from 'firebase/firestore';
-import { db } from '../../firebase';
 import { CommonModule } from '@angular/common';
+import { collection, onSnapshot, doc, updateDoc, getDocs } from 'firebase/firestore';
+import { db } from '../../firebase';
+
+import { Orders } from '../../models/orders.model';
 
 @Component({
   selector: 'app-orders',
   templateUrl: './orders.html',
+  standalone: true,
   imports: [CommonModule]
 })
-export class Orders implements OnInit {
+export class OrdersComponent implements OnInit {
 
-  orders: any[] = [];
-  users: any[] = []; // 🔥 users store કરવા
+  orders: Orders[] = [];
 
-  constructor(private cdr: ChangeDetectorRef, private zone: NgZone) {}
+  // 🔥 userId -> userData map
+  userMap: any = {};
 
-  ngOnInit() {
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private zone: NgZone
+  ) {}
 
-    // 🔥 USERS FETCH
-    onSnapshot(collection(db, 'users'), (snapshot) => {
-      this.zone.run(() => {
-        this.users = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }));
-        this.cdr.detectChanges();
+  ngOnInit(): void {
+
+    // ==============================
+    // ✅ STEP 1: LOAD USERS
+    // ==============================
+    getDocs(collection(db, 'users')).then((snapshot) => {
+
+      snapshot.forEach((docSnap) => {
+        this.userMap[docSnap.id] = docSnap.data();
       });
+
     });
 
-    // 🔥 ORDERS FETCH
+    // ==============================
+    // ✅ STEP 2: REALTIME ORDERS
+    // ==============================
     onSnapshot(collection(db, 'orders'), (snapshot) => {
+
       this.zone.run(() => {
-        this.orders = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }));
+
+        this.orders = snapshot.docs.map((docSnap) => {
+
+          const data = docSnap.data() as any;
+
+          // 🔥 find user using userId
+          const user = this.userMap[data.userId];
+
+          return {
+            ...data,
+            id: docSnap.id,
+
+            // ✅ USER FIX (NO MORE UNKNOWN)
+            userName: user?.name || data.userName || 'Unknown',
+            userEmail: user?.email || data.userEmail || '',
+
+            // safety defaults
+            status: data.status || 'pending',
+            items: data.items || []
+          };
+        });
+
         this.cdr.detectChanges();
       });
+
     });
+
   }
 
-  // 🔥 USER NAME GET FUNCTION
-  getUserName(userId: string) {
-    const user = this.users.find(u => u.id === userId);
-    return user ? user.name : 'Unknown';
-  }
+  // ==============================
+  // 📦 STATUS TOGGLE
+  // ==============================
+  async toggleStatus(order: Orders) {
 
-  // 📦 STATUS CHANGE
-  async toggleStatus(order: any) {
-    const newStatus = order.status === 'pending' ? 'completed' : 'pending';
+    const newStatus =
+      order.status === 'pending' ? 'completed' : 'pending';
 
-    await updateDoc(doc(db, 'orders', order.id), {
-      status: newStatus
-    });
+    try {
+
+      await updateDoc(doc(db, 'orders', order.id), {
+        status: newStatus
+      });
+
+      // instant UI update
+      order.status = newStatus;
+
+    } catch (error) {
+      console.error('Error updating order status:', error);
+    }
   }
 }

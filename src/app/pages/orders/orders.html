@@ -16,13 +16,17 @@
 
     <tbody>
 
-      <!-- 🔥 MAIN ORDER ROW -->
       <ng-container *ngFor="let order of orders">
 
+        <!-- 🔥 MAIN ORDER ROW -->
         <tr>
+
           <td>{{ order.id }}</td>
 
-          <td>{{ getUserName(order.userId) }}</td>
+          <!-- ✅ FIX: direct userName -->
+          <td>
+            {{ order.userName || order.userEmail || 'Unknown' }}
+          </td>
 
           <td>₹ {{ order.totalPrice }}</td>
 
@@ -34,27 +38,34 @@
           </td>
 
           <td>
-            <button (click)="toggleStatus(order)"
-                    class="btn btn-sm btn-primary">
+            <button
+              (click)="toggleStatus(order)"
+              class="btn btn-sm btn-primary">
+
               Change Status
             </button>
           </td>
+
         </tr>
 
-        <!-- 🔥 ORDER ITEMS (NEW ADD) -->
+        <!-- 🔥 ORDER ITEMS ROW -->
         <tr>
+
           <td colspan="5" style="background:#f9f9f9;">
 
-            <div *ngIf="order.items?.length > 0; else noItems">
+            <!-- ITEMS EXIST -->
+            <div *ngIf="order.items?.length; else noItems">
 
               <div *ngFor="let item of order.items"
                    class="d-flex align-items-center mb-2 p-2 border rounded">
 
                 <!-- IMAGE -->
-                <img [src]="item.imageUrl"
-                     width="60"
-                     height="60"
-                     style="object-fit: cover; margin-right:10px; border-radius:6px;">
+                <img
+                  [src]="item.imageUrl"
+                  width="60"
+                  height="60"
+                  style="object-fit: cover; margin-right:10px; border-radius:6px;"
+                />
 
                 <!-- DETAILS -->
                 <div>
@@ -70,10 +81,13 @@
 
             <!-- ❌ NO ITEMS -->
             <ng-template #noItems>
-              <p class="text-danger mb-0">No items found ❌</p>
+              <p class="text-danger mb-0">
+                No items found ❌
+              </p>
             </ng-template>
 
           </td>
+
         </tr>
 
       </ng-container>

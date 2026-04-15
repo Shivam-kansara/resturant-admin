@@ -8,12 +8,7 @@
     <div class="mb-3">
       <label class="fw-bold">Select User:</label>
 
-      <select [(ngModel)]="selectedUserId" class="form-control">
-        <option value="">-- Select User --</option>
-        <option *ngFor="let user of users" [value]="user.id">
-          {{ user.name }}
-        </option>
-      </select>
+      
     </div>
 
     <div class="card mb-3 p-2"

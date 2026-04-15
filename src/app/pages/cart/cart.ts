@@ -1,8 +1,8 @@
-import { Component, OnInit, NgZone } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CartService } from '../../services/cart';
-import { collection, addDoc, onSnapshot } from 'firebase/firestore';
-import { db } from '../../firebase';
+import { collection, addDoc } from 'firebase/firestore';
+import { db, auth } from '../../firebase';   // 🔥 auth add
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -16,11 +16,7 @@ export class CartComponent implements OnInit {
   cartItems: any[] = [];
   total: number = 0;
 
-  // 🔥 NEW (users)
-  users: any[] = [];
-  selectedUserId: string = '';
-
-  constructor(public cart: CartService, private zone: NgZone) {}
+  constructor(public cart: CartService) {}
 
   ngOnInit() {
 
@@ -30,19 +26,9 @@ export class CartComponent implements OnInit {
       this.total = this.cart.getTotal();
     });
 
-    // 👤 USERS LOAD
-    onSnapshot(collection(db, 'users'), (snapshot) => {
-      this.zone.run(() => {
-        this.users = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }));
-      });
-    });
-
   }
 
-  // 🔥 PLACE ORDER
+  // 🔥 PLACE ORDER (FINAL)
   async placeOrder() {
 
     if (this.cartItems.length === 0) {
@@ -50,18 +36,21 @@ export class CartComponent implements OnInit {
       return;
     }
 
-    if (!this.selectedUserId) {
-      alert("Please select user ❌");
+    const user = auth.currentUser;
+
+    if (!user) {
+      alert("Please login first ❌");
       return;
     }
 
     const orderData = {
-      userId: this.selectedUserId, // 🔥 FIXED
-      totalPrice: this.total,
-      status: "pending",
-      createdAt: new Date(),
-      items: this.cartItems
-    };
+  userId: user.uid,
+  userName: user.displayName || user.email || "Unknown",  // 🔥 ADD THIS
+  totalPrice: this.total,
+  status: "pending",
+  createdAt: new Date(),
+  items: this.cartItems
+};
 
     console.log("ORDER DATA:", orderData);
 
@@ -70,12 +59,10 @@ export class CartComponent implements OnInit {
 
       alert("Order Placed Successfully ✅");
 
-      // 🔥 CLEAR CART
+      // 🧹 CLEAR CART
       this.cartItems = [];
       this.cart['cartItems'] = [];
       this.cart['cartSubject'].next([]);
-
-      this.selectedUserId = '';
 
     } catch (error) {
       console.error("Order Error:", error);

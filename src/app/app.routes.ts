@@ -20,7 +20,7 @@ export const routes: Routes = [
   },
   {
     path: 'orders',
-    loadComponent: () => import('./pages/orders/orders').then(m => m.Orders),
+    loadComponent: () => import('./pages/orders/orders').then(m => m.OrdersComponent),
     canActivate: [authGuard]
   },
   {
@@ -34,12 +34,6 @@ export const routes: Routes = [
   loadComponent: () =>
     import('./pages/dashboard/dashboard').then(m => m.Dashboard),
   canActivate: [authGuard]
-},
-
-{
-  path: 'users',
-  loadComponent: () => import('./pages/users/users').then(m => m.Users),
-  canActivate: [adminGuard]
 }
 
 ];

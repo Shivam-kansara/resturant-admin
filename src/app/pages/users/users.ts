@@ -2,13 +2,13 @@ import { Component, OnInit, ChangeDetectorRef, NgZone } from '@angular/core';
 import { 
   collection, 
   onSnapshot, 
-  addDoc, 
   deleteDoc, 
   doc, 
   updateDoc,
   getDocs,
   query,
-  where
+  where,
+  setDoc   // 🔥 NEW
 } from 'firebase/firestore';
 
 import { db } from '../../firebase';
@@ -48,7 +48,7 @@ export class Users implements OnInit {
       this.zone.run(() => {
 
         this.users = snapshot.docs.map(doc => ({
-          id: doc.id,
+          id: doc.id,   // 🔥 હવે id = email હશે
           ...doc.data()
         }));
 
@@ -60,14 +60,17 @@ export class Users implements OnInit {
 
   }
 
-  // ➕ ADD USER
+  // ➕ ADD USER (🔥 UPDATED)
   async addUser() {
 
     if (!this.newUser.name || !this.newUser.email) return;
 
-    await addDoc(collection(db, 'users'), {
+    const email = this.newUser.email.trim();
+
+    // 🔥 setDoc use (ID = email)
+    await setDoc(doc(db, 'users', email), {
       name: this.newUser.name,
-      email: this.newUser.email,
+      email: email,
       role: this.newUser.role || 'user',
       createdAt: new Date()
     });
@@ -83,15 +86,14 @@ export class Users implements OnInit {
   // ❌ DELETE USER + ORDERS 🔥
   async deleteUser(id: string) {
 
-    // 🔥 1. user delete
+    // 🔥 1. delete user (id = email)
     await deleteDoc(doc(db, 'users', id));
 
-    // 🔥 2. orders find (userId match)
+    // 🔥 2. delete orders
     const q = query(collection(db, 'orders'), where('userId', '==', id));
 
     const snapshot = await getDocs(q);
 
-    // 🔥 3. orders delete
     snapshot.forEach(async (orderDoc) => {
       await deleteDoc(doc(db, 'orders', orderDoc.id));
     });

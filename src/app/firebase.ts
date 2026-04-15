@@ -7,3 +7,4 @@ const app = initializeApp(firebaseConfig);
 // 🔥 THIS IS IMPORTANT (DB EXPORT)
 export const db = getFirestore(app);  
 export const auth = getAuth(app);
+// styleUrl :  './dashboard.css'
