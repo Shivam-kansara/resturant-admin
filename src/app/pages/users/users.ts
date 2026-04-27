@@ -1,14 +1,11 @@
 import { Component, OnInit, ChangeDetectorRef, NgZone } from '@angular/core';
-import { 
-  collection, 
-  onSnapshot, 
-  deleteDoc, 
-  doc, 
+import {
+  collection,
+  onSnapshot,
+  deleteDoc,
+  doc,
   updateDoc,
-  getDocs,
-  query,
-  where,
-  setDoc   // 🔥 NEW
+  setDoc
 } from 'firebase/firestore';
 
 import { db } from '../../firebase';
@@ -28,7 +25,7 @@ export class Users implements OnInit {
   newUser: any = {
     name: '',
     email: '',
-    role: 'user'
+    role: 'customer'
   };
 
   editId: string | null = null;
@@ -36,7 +33,7 @@ export class Users implements OnInit {
   editUser: any = {
     name: '',
     email: '',
-    role: 'user'
+    role: 'customer'
   };
 
   constructor(private cdr: ChangeDetectorRef, private zone: NgZone) {}
@@ -48,7 +45,7 @@ export class Users implements OnInit {
       this.zone.run(() => {
 
         this.users = snapshot.docs.map(doc => ({
-          id: doc.id,   // 🔥 હવે id = email હશે
+          id: doc.id,
           ...doc.data()
         }));
 
@@ -60,57 +57,41 @@ export class Users implements OnInit {
 
   }
 
-  // ➕ ADD USER (🔥 UPDATED)
+  // ➕ ADD USER (ONLY FIRESTORE)
   async addUser() {
 
     if (!this.newUser.name || !this.newUser.email) return;
 
-    const email = this.newUser.email.trim();
+    const id = crypto.randomUUID(); // 🔥 UID simulate
 
-    // 🔥 setDoc use (ID = email)
-    await setDoc(doc(db, 'users', email), {
+    await setDoc(doc(db, 'users', id), {
       name: this.newUser.name,
-      email: email,
-      role: this.newUser.role || 'user',
+      email: this.newUser.email,
+      role: this.newUser.role || 'customer',
       createdAt: new Date()
     });
 
     this.newUser = {
       name: '',
       email: '',
-      role: 'user'
+      role: 'customer'
     };
-
   }
 
-  // ❌ DELETE USER + ORDERS 🔥
+  // ❌ DELETE USER
   async deleteUser(id: string) {
-
-    // 🔥 1. delete user (id = email)
     await deleteDoc(doc(db, 'users', id));
-
-    // 🔥 2. delete orders
-    const q = query(collection(db, 'orders'), where('userId', '==', id));
-
-    const snapshot = await getDocs(q);
-
-    snapshot.forEach(async (orderDoc) => {
-      await deleteDoc(doc(db, 'orders', orderDoc.id));
-    });
-
   }
 
-  // ✏️ EDIT START
+  // ✏️ EDIT
   startEdit(user: any) {
-
     this.editId = user.id;
 
     this.editUser = {
       name: user.name,
       email: user.email,
-      role: user.role || 'user'
+      role: user.role || 'customer'
     };
-
   }
 
   // ✏️ UPDATE
@@ -125,11 +106,9 @@ export class Users implements OnInit {
     });
 
     this.editId = null;
-
   }
 
   cancelEdit() {
     this.editId = null;
   }
-
 }

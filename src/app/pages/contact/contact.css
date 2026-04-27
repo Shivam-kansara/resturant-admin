@@ -1,0 +1,195 @@
+/* =========================
+   🔥 BANNER
+========================= */
+.menu-banner,
+.contact-banner {
+  height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)),
+    url('/assets/contact-banner.jpg') center/cover no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-overlay {
+  text-align: center;
+  color: #fff;
+
+  backdrop-filter: blur(6px);
+  background: rgba(0,0,0,0.25);
+
+  padding: 15px 25px;
+  border-radius: 12px;
+}
+
+.banner-overlay h2 {
+  font-size: 30px;
+  font-weight: 700;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+}
+
+.banner-overlay p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* =========================
+   🌟 CONTAINER
+========================= */
+.container {
+  max-width: 1100px;
+  background: linear-gradient(135deg, #f4f7fb, #eef2f7);
+  padding: 25px;
+  border-radius: 14px;
+}
+
+/* =========================
+   🌟 CARD
+========================= */
+.card {
+  border-radius: 16px;
+  padding: 20px;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================
+   📍 CONTACT
+========================= */
+.contact-card h5 {
+  font-weight: 600;
+  color: #ff6b00;
+}
+
+.contact-card p {
+  color: #555;
+}
+
+/* =========================
+   🍽 SERVICES
+========================= */
+.contact-card ul {
+  padding-left: 18px;
+}
+
+/* =========================
+   🗺 MAP
+========================= */
+.map-card iframe {
+  border-radius: 12px;
+}
+
+/* =========================
+   ⭐ REVIEW SECTION
+========================= */
+
+/* Section background */
+.review-section {
+  padding: 20px;
+  border-radius: 14px;
+  background: rgba(0,0,0,0.03);
+}
+
+/* Light mode review card */
+.review-card {
+  border-radius: 16px;
+  padding: 18px;
+  background: #ffffff;
+  color: #000;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  border-left: 4px solid #ff6b00;
+  transition: 0.3s;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+}
+
+.review-card h6 {
+  color: #111;
+}
+
+.review-card p {
+  color: #333;
+}
+
+/* =========================
+   ⭐ DARK MODE SUPPORT
+========================= */
+body.dark-mode .container {
+  background: #1e1e1e;
+}
+
+body.dark-mode .card {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+body.dark-mode .contact-card p {
+  color: #ddd;
+}
+
+/* Review dark mode */
+body.dark-mode .review-section {
+  background: rgba(255,255,255,0.05);
+}
+
+body.dark-mode .review-card {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
+body.dark-mode .review-card h6,
+body.dark-mode .review-card p {
+  color: #fff;
+}
+
+/* =========================
+   ⭐ AVG RATING
+========================= */
+.avg-rating {
+  background: #fff;
+  color: #000;
+  padding: 15px;
+  border-radius: 12px;
+  display: inline-block;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+body.dark-mode .avg-rating {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+/* =========================
+   ⭐ STARS
+========================= */
+.stars {
+  color: #ffb400;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+/* =========================
+   🧠 HEADINGS FIX
+========================= */
+h4 {
+  color: #111;
+}
+
+body.dark-mode h4 {
+  color: #fff;
+}

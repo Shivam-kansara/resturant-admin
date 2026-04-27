@@ -1,99 +1,190 @@
-<div class="container mt-3">
+<!-- 🔥 BANNER -->
+<div class="order-banner mb-4">
+  <div class="banner-overlay">
+    <h2>📦 Order Management</h2>
+    <p>Manage all your orders in one place</p>
+  </div>
+</div>
 
-  <h3>📦 Orders</h3>
+<div class="container mt-4">
 
-  <table class="table table-bordered">
+  <!-- 🔥 HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+   
 
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>User</th>
-        <th>Total</th>
-        <th>Status</th>
-        <th>Action</th>
-      </tr>
-    </thead>
+    <!-- 🔍 SEARCH -->
+    <input
+      type="text"
+      class="form-control search-box"
+      placeholder="Search by email / ID / status..."
+      [(ngModel)]="searchText"
+      (input)="filterOrders()"
+    />
+  </div>
 
-    <tbody>
+  <!-- 🔥 STATUS FILTER -->
+  <div class="mb-3 d-flex gap-2 flex-wrap">
 
-      <ng-container *ngFor="let order of orders">
+    <button class="btn btn-sm"
+      [ngClass]="selectedStatus === 'all' ? 'btn-dark' : 'btn-outline-dark'"
+      (click)="selectedStatus = 'all'; filterOrders()">
+      All
+    </button>
 
-        <!-- 🔥 MAIN ORDER ROW -->
+    <button class="btn btn-sm"
+      [ngClass]="selectedStatus === 'pending' ? 'btn-warning' : 'btn-outline-warning'"
+      (click)="selectedStatus = 'pending'; filterOrders()">
+      Pending
+    </button>
+
+    <button class="btn btn-sm"
+      [ngClass]="selectedStatus === 'preparing' ? 'btn-info' : 'btn-outline-info'"
+      (click)="selectedStatus = 'preparing'; filterOrders()">
+      Preparing
+    </button>
+
+    <button class="btn btn-sm"
+      [ngClass]="selectedStatus === 'completed' ? 'btn-success' : 'btn-outline-success'"
+      (click)="selectedStatus = 'completed'; filterOrders()">
+      Completed
+    </button>
+
+    <button class="btn btn-sm"
+      [ngClass]="selectedStatus === 'cancelled' ? 'btn-danger' : 'btn-outline-danger'"
+      (click)="selectedStatus = 'cancelled'; filterOrders()">
+      Cancelled
+    </button>
+
+  </div>
+
+  <!-- 🔥 SORT -->
+  <div class="mb-3">
+    <select class="form-select sort-box"
+            [(ngModel)]="sortType"
+            (change)="applySort()">
+
+      <option value="">Sort By</option>
+      <option value="latest">Latest First</option>
+      <option value="oldest">Oldest First</option>
+      <option value="high">Price High → Low</option>
+      <option value="low">Price Low → High</option>
+
+    </select>
+  </div>
+
+  <!-- 🔥 TABLE -->
+  <div class="table-responsive">
+
+    <table class="table table-hover shadow premium-table">
+
+      <thead class="table-dark sticky-top">
         <tr>
-
-          <td>{{ order.id }}</td>
-
-          <!-- ✅ FIX: direct userName -->
-          <td>
-            {{ order.userName || order.userEmail || 'Unknown' }}
-          </td>
-
-          <td>₹ {{ order.totalPrice }}</td>
-
-          <td>
-            <span
-              [ngClass]="order.status === 'completed' ? 'text-success' : 'text-warning'">
-              {{ order.status }}
-            </span>
-          </td>
-
-          <td>
-            <button
-              (click)="toggleStatus(order)"
-              class="btn btn-sm btn-primary">
-
-              Change Status
-            </button>
-          </td>
-
+          <th>ID</th>
+          <th>User</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Action</th>
         </tr>
+      </thead>
 
-        <!-- 🔥 ORDER ITEMS ROW -->
-        <tr>
+      <tbody>
 
-          <td colspan="5" style="background:#f9f9f9;">
+        <ng-container *ngFor="let order of filteredOrders">
 
-            <!-- ITEMS EXIST -->
-            <div *ngIf="order.items?.length; else noItems">
+          <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.userName || order.userEmail }}</td>
+            <td>₹ {{ order.totalPrice }}</td>
 
-              <div *ngFor="let item of order.items"
-                   class="d-flex align-items-center mb-2 p-2 border rounded">
+            <td>
+              <span class="badge"
+                [ngClass]="{
+                  'bg-warning text-dark': order.status === 'pending',
+                  'bg-info text-dark': order.status === 'preparing',
+                  'bg-success': order.status === 'completed',
+                  'bg-danger': order.status === 'cancelled'
+                }">
+                {{ order.status }}
+              </span>
+            </td>
 
-                <!-- IMAGE -->
-                <img
-                  [src]="item.imageUrl"
-                  width="60"
-                  height="60"
-                  style="object-fit: cover; margin-right:10px; border-radius:6px;"
-                />
+            <td>
 
-                <!-- DETAILS -->
-                <div>
-                  <h6 class="mb-0">{{ item.name }}</h6>
-                  <small>
-                    ₹ {{ item.price }} × {{ item.qty }}
-                  </small>
+              <!-- ADMIN STATUS CHANGE -->
+              <select *ngIf="currentUserRole === 'admin'"
+                      class="form-select form-select-sm mb-2"
+                      [value]="order.status"
+                      [disabled]="order.status === 'cancelled'"
+                      (change)="updateStatus(order, $event)">
+                <option value="pending">Pending</option>
+                <option value="preparing">Preparing</option>
+                <option value="completed">Completed</option>
+              </select>
+
+              <!-- CANCEL -->
+              <button
+                *ngIf="currentUserRole !== 'admin' && canCancel(order)"
+                class="btn btn-danger btn-sm mb-1 w-100"
+                (click)="cancelOrder(order)">
+                ❌ Cancel
+              </button>
+
+              <!-- EXPIRED -->
+              <small
+                *ngIf="currentUserRole !== 'admin' && isCancelExpired(order)"
+                class="text-muted d-block text-center">
+                ⏱ Expired
+              </small>
+
+              <!-- ✅ INVOICE (ONLY COMPLETED) -->
+              <button
+                *ngIf="order.status === 'completed'"
+                class="btn btn-dark btn-sm w-100 mt-1"
+                (click)="downloadInvoice(order)">
+                📄 Invoice
+              </button>
+
+              <!-- OPTIONAL STATUS TEXT -->
+              <small
+                *ngIf="order.status !== 'completed' && order.status !== 'cancelled'"
+                class="text-muted d-block text-center">
+                ⏳ Available after completion
+              </small>
+
+              <small *ngIf="order.status === 'cancelled'"
+                     class="text-danger d-block text-center">
+                Cancelled
+              </small>
+
+            </td>
+          </tr>
+
+          <!-- ITEMS -->
+          <tr>
+            <td colspan="5" class="bg-light">
+
+              <div class="items-wrapper">
+
+                <div *ngFor="let item of order.items" class="item-card">
+                  <img [src]="item.imageUrl" />
+
+                  <div>
+                    <h6>{{ item.name }}</h6>
+                    <small>₹ {{ item.price }} × {{ item.qty }}</small>
+                  </div>
                 </div>
 
               </div>
 
-            </div>
+            </td>
+          </tr>
 
-            <!-- ❌ NO ITEMS -->
-            <ng-template #noItems>
-              <p class="text-danger mb-0">
-                No items found ❌
-              </p>
-            </ng-template>
+        </ng-container>
 
-          </td>
+      </tbody>
 
-        </tr>
+    </table>
 
-      </ng-container>
-
-    </tbody>
-
-  </table>
+  </div>
 
 </div>

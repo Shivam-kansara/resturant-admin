@@ -1,17 +1,85 @@
-<nav class="navbar navbar-dark bg-dark px-3">
-  <span class="navbar-brand fw-bold">🍽️ Surat Cafe</span>
+<nav class="navbar custom-navbar">
 
-  <div class="d-flex align-items-center gap-3">
+  <!-- 🔷 LEFT -->
+  <div class="d-flex align-items-center">
 
-    <!-- 🌙 DARK MODE -->
-    <button class="btn btn-outline-light btn-sm" (click)="toggleDarkMode()">
-      🌙 Dark
-    </button>
+    <!-- 🖼️ LOGO -->
+    <img src="assets/my_logo.png" class="logo me-2" />
 
-    <!-- 👤 ADMIN BUTTON -->
-    <button routerLink="/users" class="btn btn-warning">
-  Admin
-</button>
+    <span class="brand-name">Surat Cafe</span>
 
   </div>
+
+  <!-- 🔷 RIGHT -->
+  <div class="d-flex align-items-center gap-3">
+
+    <!-- 🔔 NOTIFICATION -->
+    <div class="notification-wrapper">
+
+      <button class="icon-btn" (click)="toggleDropdown()">
+        🔔
+      </button>
+
+      <!-- 🔴 BADGE -->
+      <span *ngIf="unreadCount > 0" class="notif-badge">
+        {{ unreadCount }}
+      </span>
+
+      <!-- DROPDOWN -->
+      <div *ngIf="showDropdown" class="notif-dropdown">
+
+        <div class="dropdown-header">
+          <b>Notifications</b>
+          <button (click)="markAll()" class="clear-btn">
+            Clear
+          </button>
+        </div>
+
+        <div *ngIf="notifications.length === 0" class="empty">
+          No notifications
+        </div>
+
+        <div *ngFor="let n of notifications"
+             (click)="markRead(n)"
+             class="notif-item"
+             [ngClass]="{ 'unread': !n.read }">
+
+          <small>{{ n.message }}</small><br>
+
+          <small class="time">
+            {{ n.createdAt?.toDate() | date:'short' }}
+          </small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- 🌙 DARK MODE -->
+    <button class="icon-btn" (click)="toggleDarkMode()">
+      🌙
+    </button>
+
+    <!-- 👑 ADMIN -->
+    <button *ngIf="currentUserRole === 'admin'"
+            routerLink="/users"
+            class="admin-btn">
+      Admin
+    </button>
+
+    <!-- 🚪 LOGOUT -->
+    <button *ngIf="isLoggedIn"
+            (click)="logout()"
+            class="logout-btn">
+      Logout
+    </button>
+
+  </div>
+
 </nav>
+
+<!-- 🔥 TOAST -->
+<div *ngIf="showToast" class="toast-box">
+  🔔 {{ latestNotification?.message }}
+</div>

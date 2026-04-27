@@ -1,36 +1,34 @@
 import { inject } from '@angular/core';
-import { Router } from '@angular/router';
-import { auth } from '../firebase';
-import { onAuthStateChanged } from 'firebase/auth';
-import { db } from '../firebase';
+import { Router, CanActivateFn } from '@angular/router';
+import { auth, db } from '../firebase';
 import { doc, getDoc } from 'firebase/firestore';
 
-export const adminGuard = () => {
+export const adminGuard: CanActivateFn = async () => {
+
   const router = inject(Router);
 
-  return new Promise<boolean>((resolve) => {
+  const user = auth.currentUser;
 
-    onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    router.navigate(['/login']);
+    return false;
+  }
 
-      if (!user || !user.email) {
-        router.navigate(['/login']);
-        resolve(false);
-        return;
-      }
+  try {
 
-      const email = user.email.trim();
+    const userRef = doc(db, 'users', user.uid);
+    const userSnap = await getDoc(userRef);
 
-      const userDoc = await getDoc(doc(db, 'users', email));
+    if (userSnap.exists() && userSnap.data()['role'] === 'admin') {
+      return true;
+    }
 
-      if (userDoc.exists() && userDoc.data()['role'] === 'admin') {
-        resolve(true);
-      } else {
-        router.navigate(['/dashboard']);
-        resolve(false);
-      }
+    router.navigate(['/menu']);
+    return false;
 
-    });
-
-  });
-
+  } catch (error) {
+    console.log(error);
+    router.navigate(['/menu']);
+    return false;
+  }
 };

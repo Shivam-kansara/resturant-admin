@@ -1,58 +1,68 @@
-<h3 class="dashboard-title">📊 Admin Dashboard</h3>
+<h3 class="dashboard-title fade-in">{{ dashboardTitle }}</h3>
 
-<div class="row g-3 mt-2">
+<div class="dashboard-grid">
 
-  <div class="col-md-3">
-    <div class="card stat-card users">
-      <h6>Total Users</h6>
-      <h2>{{ totalUsers }}</h2>
-    </div>
+  <div class="stat-card users">
+    <h6>Total Users</h6>
+    <h2>{{ totalUsers }}</h2>
   </div>
 
-  <div class="col-md-3">
-    <div class="card stat-card orders">
-      <h6>Total Orders</h6>
-      <h2>{{ totalOrders }}</h2>
-    </div>
+  <div class="stat-card orders">
+    <h6>Total Orders</h6>
+    <h2>{{ totalOrders }}</h2>
   </div>
 
-  <div class="col-md-3">
-    <div class="card stat-card revenue">
-      <h6>Revenue</h6>
-      <h2>₹ {{ revenue }}</h2>
-    </div>
+  <div class="stat-card revenue">
+    <h6>Revenue</h6>
+    <h2>₹ {{ revenue }}</h2>
   </div>
 
-  <div class="col-md-3">
-    <div class="card stat-card pending">
-      <h6>Pending Orders</h6>
-      <h2>{{ pendingOrders }}</h2>
-    </div>
+  <div class="stat-card pending">
+    <h6>Pending</h6>
+    <h2>{{ pendingOrders }}</h2>
+  </div>
+
+  <div class="stat-card preparing">
+    <h6>Preparing</h6>
+    <h2>{{ preparingOrders }}</h2>
+  </div>
+
+  <div class="stat-card completed">
+    <h6>Completed</h6>
+    <h2>{{ completedOrders }}</h2>
   </div>
 
 </div>
 
-<!-- CHARTS -->
-<div class="row mt-4 g-4">
+<!-- 📊 CHART SECTION -->
+<div class="chart-grid">
 
-  <div class="col-md-6 chart-box">
+  <div class="chart-box">
     <h5>📦 Orders Overview</h5>
-    <canvas id="ordersChart"></canvas>
+    <div class="chart-wrapper">
+      <canvas id="ordersChart"></canvas>
+    </div>
   </div>
 
-  <div class="col-md-6 chart-box">
+  <div class="chart-box">
     <h5>👥 Users vs Orders</h5>
-    <canvas id="usersOrdersChart"></canvas>
+    <div class="chart-wrapper">
+      <canvas id="usersOrdersChart"></canvas>
+    </div>
   </div>
 
-  <div class="col-md-6 chart-box">
-    <h5>💰 Revenue</h5>
-    <canvas id="revenueChart"></canvas>
+  <div class="chart-box">
+    <h5>💰 Revenue Analytics</h5>
+    <div class="chart-wrapper">
+      <canvas id="revenueChart"></canvas>
+    </div>
   </div>
 
-  <div class="col-md-6 chart-box">
+  <div class="chart-box">
     <h5>📊 Order Status</h5>
-    <canvas id="statusChart"></canvas>
+    <div class="chart-wrapper center-chart">
+      <canvas id="statusChart"></canvas>
+    </div>
   </div>
 
 </div>

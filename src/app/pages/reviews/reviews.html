@@ -1,0 +1,71 @@
+<div class="container mt-4">
+
+  <h3 class="text-center mb-4">⭐ Customer Reviews</h3>
+
+  <!-- LOADER -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-2">Loading reviews...</p>
+  </div>
+
+  <!-- CONTENT -->
+  <div *ngIf="!loading">
+
+    <!-- AVG -->
+    <div class="text-center mb-4" *ngIf="reviews.length">
+      <h5>
+        Average Rating:
+        <span class="text-warning fs-4">⭐ {{ avgRating }}</span>
+      </h5>
+    </div>
+
+    <!-- EMPTY -->
+    <div *ngIf="!reviews.length" class="alert alert-info text-center">
+      No reviews found.
+    </div>
+
+    <!-- GRID -->
+    <div class="row">
+
+      <div class="col-md-4 mb-3" *ngFor="let r of reviews">
+
+        <div class="card review-card shadow-sm p-3 h-100">
+
+          <!-- HEADER -->
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">{{ r.userName }}</h6>
+            <small class="text-muted">
+              {{ r.createdAt | date:'short' }}
+            </small>
+          </div>
+
+          <!-- STARS -->
+          <div class="mb-2">
+            <span *ngFor="let s of getStars(r.rating)">
+              <span [class.text-warning]="s">★</span>
+              <span *ngIf="!s">☆</span>
+            </span>
+          </div>
+
+          <!-- COMMENT -->
+          <p class="review-text">
+            {{ r.comment || 'No comment provided.' }}
+          </p>
+
+          <!-- DELETE -->
+          <div class="text-end">
+            <button class="btn btn-sm btn-outline-danger"
+              (click)="deleteReview(r.id)">
+              🗑 Delete
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

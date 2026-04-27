@@ -7,7 +7,8 @@
 <input [(ngModel)]="newUser.email" placeholder="Email" class="form-control mb-2">
 
 <select [(ngModel)]="newUser.role" class="form-control mb-2">
-  <option value="user">User</option>
+  <option value="customer">Customer</option>
+  <option value="staff">Staff</option>
   <option value="admin">Admin</option>
 </select>
 
@@ -21,8 +22,8 @@
     <th>ID</th>
     <th>Name</th>
     <th>Email</th>
-    <th>Role</th>         <!-- 🔥 NEW -->
-    <th>Created At</th>   <!-- 🔥 NEW -->
+    <th>Role</th>
+    <th>Created At</th>
     <th>Action</th>
   </tr>
 
@@ -30,7 +31,6 @@
 
     <td>{{ user.id }}</td>
 
-    <!-- NAME -->
     <td>
       <span *ngIf="editId !== user.id; else editName">
         {{ user.name }}
@@ -40,7 +40,6 @@
       </ng-template>
     </td>
 
-    <!-- EMAIL -->
     <td>
       <span *ngIf="editId !== user.id; else editEmail">
         {{ user.email }}
@@ -50,27 +49,25 @@
       </ng-template>
     </td>
 
-    <!-- 🔥 ROLE -->
     <td>
       <span *ngIf="editId !== user.id; else editRole"
             class="badge bg-info text-dark">
-        {{ user.role || 'user' }}
+        {{ user.role || 'customer' }}
       </span>
 
       <ng-template #editRole>
         <select [(ngModel)]="editUser.role" class="form-control">
-          <option value="user">User</option>
+          <option value="customer">Customer</option>
+          <option value="staff">Staff</option>
           <option value="admin">Admin</option>
         </select>
       </ng-template>
     </td>
 
-    <!-- 🔥 CREATED AT -->
     <td>
       {{ user.createdAt?.toDate() | date:'short' }}
     </td>
 
-    <!-- ACTION -->
     <td>
 
       <ng-container *ngIf="editId !== user.id; else editButtons">

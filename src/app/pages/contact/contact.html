@@ -1,0 +1,109 @@
+<!-- 🔥 BANNER -->
+<div class="contact-banner mb-4">
+  <div class="banner-overlay">
+    <h2>📞 Contact Us</h2>
+    <p>We’d love to hear from you</p>
+  </div>
+</div>
+
+<div class="container mt-4">
+
+  <div class="row">
+
+    <!-- 📍 DETAILS -->
+    <div class="col-md-6">
+
+      <div class="card contact-card mb-3">
+        <h5>🏪 Surat Cafe</h5>
+
+        <p><b>Address:</b><br>
+          123 Ring Road, Surat, Gujarat, India
+        </p>
+
+        <p><b>Phone:</b><br>
+          +91 98765 43210
+        </p>
+
+        <p><b>Email:</b><br>
+          suratcafe@gmail.com
+        </p>
+      </div>
+
+      <div class="card contact-card">
+        <h5>🍽️ Our Services</h5>
+        <ul>
+          <li>Dine-in</li>
+          <li>Takeaway</li>
+          <li>Online Orders</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 🗺️ MAP -->
+    <div class="col-md-6">
+      <div class="card map-card">
+        <iframe
+          width="100%"
+          height="350"
+          style="border:0"
+          loading="lazy"
+          allowfullscreen
+          src="https://www.google.com/maps?q=Surat&output=embed">
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ⭐ REVIEWS -->
+  <div class="mt-5">
+
+    <h4 class="text-center mb-3">⭐ Customer Reviews</h4>
+
+    <!-- ⭐ AVERAGE -->
+    <div class="text-center mb-4" *ngIf="reviews.length">
+      <div class="avg-rating">
+        <h5>Average Rating: {{ avgRating }}</h5>
+
+        <div class="stars">
+          <span *ngFor="let s of [1,2,3,4,5]">
+            {{ s <= avgRating ? '★' : '☆' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-4 mb-3" *ngFor="let review of reviews">
+
+        <div class="card review-card">
+
+          <h6>{{ review.userName || 'Anonymous' }}</h6>
+
+          <p class="text-muted small">
+            {{ review.createdAt?.toDate() | date:'short' }}
+          </p>
+
+          <div class="stars">
+            <span *ngFor="let s of [1,2,3,4,5]">
+              {{ s <= (review.rating || 0) ? '★' : '☆' }}
+            </span>
+          </div>
+
+          <p>{{ review.comment }}</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div *ngIf="reviews.length === 0" class="text-center text-muted">
+      No reviews yet
+    </div>
+
+  </div>
+
+</div>

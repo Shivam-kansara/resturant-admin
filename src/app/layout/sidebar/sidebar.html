@@ -1,23 +1,50 @@
-<div class="bg-light vh-100 p-3 border-end">
-  <h5 class="mb-4">📋 Menu</h5>
+<div class="sidebar">
 
-  <ul class="nav flex-column">
+  <h5 class="title">📋 Menu</h5>
 
-    <li class="nav-item mb-2">
-      <a routerLink="/dashboard" class="nav-link text-dark">🏠 Dashboard</a>
+  <ul class="nav-list">
+
+    <!-- DASHBOARD -->
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        🏠 Dashboard
+      </a>
     </li>
 
-    <li class="nav-item mb-2">
-      <a routerLink="/menu" class="nav-link text-dark">🍔 Menu</a>
+    <!-- MENU -->
+    <li>
+      <a routerLink="/menu" routerLinkActive="active">
+        🍔 Menu
+      </a>
     </li>
 
-    <li class="nav-item mb-2">
-      <a routerLink="/users" class="nav-link text-dark">👥 Users</a>
+    <!-- ORDERS -->
+    <li>
+      <a routerLink="/orders" routerLinkActive="active">
+        🧾 Orders
+      </a>
     </li>
 
-    <li class="nav-item mb-2">
-      <a routerLink="/orders" class="nav-link text-dark">🧾 Orders</a>
+    <!-- CONTACT -->
+    <li>
+      <a routerLink="/contact" routerLinkActive="active">
+        📞 Contact Us
+      </a>
+    </li>
+
+    <!-- ADMIN ONLY -->
+    <li *ngIf="currentUserRole === 'admin'">
+      <a routerLink="/users" routerLinkActive="active">
+        👥 Users
+      </a>
+    </li>
+
+    <li *ngIf="currentUserRole === 'admin'">
+      <a routerLink="/reviews" routerLinkActive="active">
+        ⭐ Reviews
+      </a>
     </li>
 
   </ul>
+
 </div>

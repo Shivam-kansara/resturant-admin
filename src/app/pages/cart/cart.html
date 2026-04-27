@@ -1,64 +1,58 @@
-<div class="container mt-3">
+<div class="container mt-4">
 
-  <h3>🛒 Your Cart</h3>
+  <h3 class="mb-3">🛒 Your Cart</h3>
 
   <div *ngIf="cartItems.length > 0; else emptyCart">
 
-    <!-- 🔥 USER SELECT DROPDOWN -->
-    <div class="mb-3">
-      <label class="fw-bold">Select User:</label>
-
-      
-    </div>
-
-    <div class="card mb-3 p-2"
+    <!-- 🧾 CART ITEMS -->
+    <div class="card mb-3 shadow-sm p-3"
          *ngFor="let item of cartItems">
 
       <div class="row align-items-center">
 
-        <!-- IMAGE -->
-        <div class="col-md-2">
+        <!-- 🖼 IMAGE -->
+        <div class="col-md-2 text-center">
           <img [src]="item.imageUrl"
                width="80"
                height="80"
-               style="object-fit: cover;">
+               style="object-fit: cover; border-radius:10px;">
         </div>
 
-        <!-- DETAILS -->
+        <!-- 📦 DETAILS -->
         <div class="col-md-4">
-          <h5>{{ item.name }}</h5>
-          <p>₹ {{ item.price }}</p>
+          <h5 class="mb-1">{{ item.name }}</h5>
+          <p class="text-muted mb-0">₹ {{ item.price }}</p>
         </div>
 
-        <!-- QUANTITY -->
-        <div class="col-md-3">
+        <!-- 🔢 QUANTITY -->
+        <div class="col-md-3 text-center">
 
-          <button class="btn btn-danger btn-sm"
+          <button class="btn btn-outline-danger btn-sm"
                   (click)="cart.decreaseQty(item.id)">
             -
           </button>
 
-          <span class="mx-2 fw-bold">
+          <span class="mx-2 fw-bold fs-5">
             {{ item.qty }}
           </span>
 
-          <button class="btn btn-success btn-sm"
+          <button class="btn btn-outline-success btn-sm"
                   (click)="cart.increaseQty(item.id)">
             +
           </button>
 
         </div>
 
-        <!-- TOTAL -->
-        <div class="col-md-2">
-          <strong>
+        <!-- 💰 ITEM TOTAL -->
+        <div class="col-md-2 text-center">
+          <strong class="text-success">
             ₹ {{ item.price * item.qty }}
           </strong>
         </div>
 
-        <!-- REMOVE -->
-        <div class="col-md-1">
-          <button class="btn btn-dark btn-sm"
+        <!-- ❌ REMOVE -->
+        <div class="col-md-1 text-center">
+          <button class="btn btn-outline-dark btn-sm"
                   (click)="cart.removeItem(item.id)">
             ✕
           </button>
@@ -68,21 +62,37 @@
 
     </div>
 
-    <!-- GRAND TOTAL -->
-    <div class="alert alert-info">
-      <h5>Total: ₹ {{ total }}</h5>
+    <!-- 💳 TOTAL BOX -->
+    <div class="card p-3 shadow-sm mb-3 text-center bg-light">
+      <h4 class="mb-0">
+        Total: <span class="text-success">₹ {{ total }}</span>
+      </h4>
     </div>
 
-    <!-- 🔥 PLACE ORDER BUTTON -->
-    <button class="btn btn-success w-100 mt-2"
-            (click)="placeOrder()">
-      Place Order ✅
+    <!-- 💳 PAYMENT BUTTON -->
+    <button 
+      class="btn btn-success w-100 py-2 fw-bold"
+      [disabled]="loading"
+      (click)="payNow()">
+
+      <span *ngIf="!loading">
+        💳 Pay & Place Order
+      </span>
+
+      <span *ngIf="loading">
+        ⏳ Processing Payment...
+      </span>
+
     </button>
 
   </div>
 
+  <!-- 🛒 EMPTY CART -->
   <ng-template #emptyCart>
-    <p class="text-danger">Cart is empty 🛒</p>
+    <div class="text-center mt-5">
+      <h4 class="text-muted">🛒 Your cart is empty</h4>
+      <p>Add some delicious food to continue 😋</p>
+    </div>
   </ng-template>
 
 </div>

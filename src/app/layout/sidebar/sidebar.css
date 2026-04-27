@@ -1,0 +1,53 @@
+/* 🔷 SIDEBAR */
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: linear-gradient(180deg, #1f1f1f, #2c2c2c);
+  padding: 20px;
+  color: white;
+}
+
+/* TITLE */
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* NAV LIST */
+.nav-list {
+  list-style: none;
+  padding: 0;
+}
+
+/* ITEM */
+.nav-list li {
+  margin-bottom: 10px;
+}
+
+/* LINKS */
+.nav-list a {
+  display: block;
+  text-decoration: none;
+  color: #ccc;
+  padding: 10px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+/* HOVER */
+.nav-list a:hover {
+  background: #ffffff15;
+  color: white;
+}
+
+/* ACTIVE */
+.nav-list a.active {
+  background: #0d6efd;
+  color: white;
+}
+
+/* ICON SPACING */
+.nav-list a {
+  font-size: 14px;
+}

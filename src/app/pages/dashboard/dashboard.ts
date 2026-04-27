@@ -1,171 +1,200 @@
 import { Component, OnInit, ChangeDetectorRef, NgZone } from '@angular/core';
-import { collection, onSnapshot } from 'firebase/firestore';
-import { db } from '../../firebase';
-import { Chart } from 'chart.js/auto';
+import { collection, onSnapshot, getDoc, doc } from 'firebase/firestore';
+import { db, auth } from '../../firebase';
+import { Chart, ChartOptions } from 'chart.js/auto';
 
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.html',
-  styleUrl :  './dashboard.css'
+  styleUrl: './dashboard.css'
 })
 export class Dashboard implements OnInit {
 
   users: any[] = [];
   orders: any[] = [];
-  products: any[] = [];
+
+  currentUserRole: string = '';
+  currentUserEmail: string = '';
 
   constructor(
     private cdr: ChangeDetectorRef,
     private zone: NgZone
   ) {}
 
-  ngOnInit() {
+  async ngOnInit() {
 
-    // 🔥 USERS
+    const user = auth.currentUser;
+    if (!user) return;
+
+    this.currentUserEmail = user.email!;
+
+    const userDoc = await getDoc(doc(db, 'users', user.uid));
+    const userData: any = userDoc.data();
+    this.currentUserRole = userData?.role || 'customer';
+
+    // USERS
     onSnapshot(collection(db, 'users'), (snapshot) => {
       this.zone.run(() => {
-        this.users = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }));
 
-        this.cdr.detectChanges();
-        this.renderCharts();
+        this.users = this.currentUserRole === 'admin'
+          ? snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+          : snapshot.docs
+              .map(doc => ({ id: doc.id, ...doc.data() }))
+              .filter((u: any) => u.email === this.currentUserEmail);
+
+        this.safeRender();
       });
     });
 
-    // 🔥 ORDERS
+    // ORDERS
     onSnapshot(collection(db, 'orders'), (snapshot) => {
       this.zone.run(() => {
-        this.orders = snapshot.docs.map(doc => ({
+
+        const allOrders = snapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data()
         }));
 
-        this.cdr.detectChanges();
-        this.renderCharts();
-      });
-    });
+        this.orders = this.currentUserRole === 'admin'
+          ? allOrders
+          : allOrders.filter((o: any) => o.userEmail === this.currentUserEmail);
 
-    // 🔥 MENU
-    onSnapshot(collection(db, 'menu'), (snapshot) => {
-      this.zone.run(() => {
-        this.products = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }));
-
-        this.cdr.detectChanges();
+        this.safeRender();
       });
     });
   }
 
-  // 🚀 CHART RENDER FUNCTION
+  // 🔥 DYNAMIC TITLE
+  get dashboardTitle(): string {
+    return this.currentUserRole === 'admin'
+      ? '📊 Admin Analytics Dashboard'
+      : '👤 My Orders Dashboard';
+  }
+
+  // 🔄 SAFE RENDER
+  safeRender() {
+    this.cdr.detectChanges();
+    setTimeout(() => this.renderCharts(), 100);
+  }
+
+  // OPTIONS
+  getOptions(textColor: string): ChartOptions<'bar'> {
+    return {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: {
+        duration: 1500,
+        easing: 'easeOutQuart'
+      },
+      plugins: {
+        legend: {
+          labels: {
+            color: textColor,
+            font: {
+              size: 13,
+              weight: 'bold' as const
+            }
+          }
+        }
+      }
+    };
+  }
+
   renderCharts() {
 
-    const totalOrders = this.orders.length;
-    const pending = this.orders.filter(o => o.status === 'pending').length;
-    const completed = this.orders.filter(o => o.status === 'completed').length;
-    const users = this.users.length;
+    if (!this.orders.length && !this.users.length) return;
 
-    const revenue = this.orders.reduce(
-      (sum, o) => sum + (o.totalPrice || 0),
-      0
-    );
+    const ordersCanvas = document.getElementById("ordersChart") as HTMLCanvasElement;
+    const usersCanvas = document.getElementById("usersOrdersChart") as HTMLCanvasElement;
+    const revenueCanvas = document.getElementById("revenueChart") as HTMLCanvasElement;
+    const statusCanvas = document.getElementById("statusChart") as HTMLCanvasElement;
 
-    // ❌ destroy old charts (IMPORTANT)
-    Chart.getChart("ordersChart")?.destroy();
-    Chart.getChart("usersOrdersChart")?.destroy();
-    Chart.getChart("revenueChart")?.destroy();
-    Chart.getChart("statusChart")?.destroy();
+    if (!ordersCanvas || !usersCanvas || !revenueCanvas || !statusCanvas) return;
 
-    // 🎯 SAFE animation (NO TS ERROR)
-    const animationOptions = {
-      duration: 1200
-    };
+    const totalOrders = this.totalOrders;
+    const users = this.totalUsers;
+    const revenue = this.revenue;
 
-    // 📊 1. Total Orders Chart
-    new Chart("ordersChart", {
+    const pending = this.pendingOrders;
+    const preparing = this.preparingOrders;
+    const completed = this.completedOrders;
+    const cancelled = this.orders.filter(o => o.status === 'cancelled').length;
+
+    Chart.getChart(ordersCanvas)?.destroy();
+    Chart.getChart(usersCanvas)?.destroy();
+    Chart.getChart(revenueCanvas)?.destroy();
+    Chart.getChart(statusCanvas)?.destroy();
+
+    const options = this.getOptions('#333');
+
+    new Chart(ordersCanvas, {
       type: 'bar',
       data: {
-        labels: ['Total Orders'],
+        labels: ['Orders'],
         datasets: [{
-          label: 'Orders',
           data: [totalOrders],
-          backgroundColor: '#4e73df'
+          backgroundColor: '#4e73df',
+          borderRadius: 12
         }]
       },
-      options: {
-        animation: animationOptions
-      }
+      options
     });
 
-    // 📊 2. Users vs Orders
-    new Chart("usersOrdersChart", {
+    new Chart(usersCanvas, {
       type: 'bar',
       data: {
         labels: ['Users', 'Orders'],
         datasets: [{
-          label: 'Count',
           data: [users, totalOrders],
-          backgroundColor: ['#6f42c1', '#4e73df']
+          backgroundColor: ['#6f42c1', '#4e73df'],
+          borderRadius: 12
         }]
       },
-      options: {
-        animation: animationOptions
-      }
+      options
     });
 
-    // 📊 3. Revenue Chart
-    new Chart("revenueChart", {
+    new Chart(revenueCanvas, {
       type: 'bar',
       data: {
         labels: ['Revenue'],
         datasets: [{
-          label: '₹',
           data: [revenue],
-          backgroundColor: '#1cc88a'
+          backgroundColor: '#1cc88a',
+          borderRadius: 12
         }]
       },
-      options: {
-        animation: animationOptions
-      }
+      options
     });
 
-    // 📊 4. Pending vs Completed (Pie)
-    new Chart("statusChart", {
-      type: 'pie',
+    new Chart(statusCanvas, {
+      type: 'doughnut',
       data: {
-        labels: ['Pending', 'Completed'],
+        labels: ['Pending', 'Preparing', 'Completed', 'Cancelled'],
         datasets: [{
-          data: [pending, completed],
-          backgroundColor: ['#f6c23e', '#1cc88a']
+          data: [pending, preparing, completed, cancelled],
+          backgroundColor: ['#f6c23e','#36b9cc','#1cc88a','#e74a3b'],
+          borderWidth: 0,
+          hoverOffset: 25
         }]
       },
       options: {
-        animation: animationOptions
+        responsive: true,
+        cutout: '70%',
+        plugins: {
+          legend: { position: 'bottom' }
+        }
       }
     });
   }
 
-  // 📊 STATS GETTERS
-  get totalUsers() {
-    return this.users.length;
-  }
-
-  get totalOrders() {
-    return this.orders.length;
-  }
-
+  get totalUsers() { return this.users.length; }
+  get totalOrders() { return this.orders.filter(o => o.status !== 'cancelled').length; }
   get revenue() {
-    return this.orders.reduce((sum, o) => sum + (o.totalPrice || 0), 0);
+    return this.orders
+      .filter(o => o.status === 'completed')
+      .reduce((sum, o) => sum + (o.totalPrice || 0), 0);
   }
-
-  get pendingOrders() {
-    return this.orders.filter(o => o.status === 'pending').length;
-  }
-
-  get completedOrders() {
-    return this.orders.filter(o => o.status === 'completed').length;
-  }
+  get pendingOrders() { return this.orders.filter(o => o.status === 'pending').length; }
+  get preparingOrders() { return this.orders.filter(o => o.status === 'preparing').length; }
+  get completedOrders() { return this.orders.filter(o => o.status === 'completed').length; }
 }

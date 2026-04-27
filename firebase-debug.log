@@ -1,0 +1,58 @@
+[debug] [2026-04-27T11:26:24.630Z] ----------------------------------------------------------------------
+[debug] [2026-04-27T11:26:24.633Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\kansara shivam\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2026-04-27T11:26:24.634Z] CLI Version:   15.15.0
+[debug] [2026-04-27T11:26:24.634Z] Platform:      win32
+[debug] [2026-04-27T11:26:24.634Z] Node Version:  v24.14.1
+[debug] [2026-04-27T11:26:24.635Z] Time:          Mon Apr 27 2026 16:56:24 GMT+0530 (India Standard Time)
+[debug] [2026-04-27T11:26:24.635Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  E:\restaurant-admin
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2026-04-27T11:30:14.284Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-04-27T11:30:14.285Z] > authorizing via signed-in user (shivamkansara2108@gmail.com)
+[debug] [2026-04-27T11:30:14.289Z] Checked if tokens are valid: true, expires at: 1777292693501
+[debug] [2026-04-27T11:30:14.290Z] Checked if tokens are valid: true, expires at: 1777292693501
+[debug] [2026-04-27T11:30:14.294Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=100
+[debug] [2026-04-27T11:30:16.019Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2026-04-27T11:30:16.019Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[info] 
+=== Hosting Setup
+[info] 
+[debug] [2026-04-27T11:31:41.172Z] Checked if tokens are valid: true, expires at: 1777292693501
+[debug] [2026-04-27T11:31:41.172Z] Checked if tokens are valid: true, expires at: 1777292693501
+[debug] [2026-04-27T11:31:41.173Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/restaurantadmin-7cb67 [none]
+[debug] [2026-04-27T11:31:42.214Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/restaurantadmin-7cb67 200
+[debug] [2026-04-27T11:31:42.215Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/restaurantadmin-7cb67 {"projectId":"restaurantadmin-7cb67","projectNumber":"936010249182","displayName":"RestaurantAdmin","name":"projects/restaurantadmin-7cb67","resources":{"hostingSite":"restaurantadmin-7cb67"},"state":"ACTIVE","etag":"1_89e962bb-11a3-44f4-b734-80272e4785e3"}
+[info] 
+[info] Your public directory is the folder (relative to your project directory) that
+[info] will contain Hosting assets to be uploaded with firebase deploy. If you
+[info] have a build process for your assets, use your build's output directory.
+[info] 
+[debug] [2026-04-27T11:34:56.983Z] ExitPromptError: User force closed the prompt with SIGINT
+    at Interface.sigint (C:\Users\kansara shivam\AppData\Roaming\npm\node_modules\firebase-tools\node_modules\@inquirer\core\dist\commonjs\lib\create-prompt.js:101:37)
+    at Interface.emit (node:events:508:28)
+    at [_ttyWrite] [as _ttyWrite] (node:internal/readline/interface:1327:18)
+    at ReadStream.onkeypress (node:internal/readline/interface:284:20)
+    at ReadStream.emit (node:events:520:35)
+    at emitKeys (node:internal/readline/utils:371:14)
+    at emitKeys.next (<anonymous>)
+    at ReadStream.onData (node:internal/readline/emitKeypressEvents:64:36)
+    at ReadStream.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:563:12)
+[error] 
+[error] Error: An unexpected error has occurred.

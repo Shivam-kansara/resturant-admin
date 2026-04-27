@@ -3,40 +3,44 @@ import { auth } from '../firebase';
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut
+  signOut,
+  onAuthStateChanged,
+  User
 } from 'firebase/auth';
-import { onAuthStateChanged } from 'firebase/auth';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  // REGISTER
+  // 🔐 REGISTER
   register(email: string, password: string) {
     return createUserWithEmailAndPassword(auth, email, password);
   }
 
-  // LOGIN
+  // 🔐 LOGIN
   login(email: string, password: string) {
     return signInWithEmailAndPassword(auth, email, password);
   }
 
-  // LOGOUT
+  // 🔓 LOGOUT
   logout() {
     return signOut(auth);
   }
 
-  // CURRENT USER
-  getUser() {
+  // 👤 CURRENT USER (SYNC)
+  getUser(): User | null {
     return auth.currentUser;
   }
 
-  getCurrentUserPromise(): Promise<any> {
-  return new Promise((resolve, reject) => {
-    onAuthStateChanged(auth, (user) => {
-      resolve(user);
-    }, reject);
-  });
-}
+  // 👤 CURRENT USER (ASYNC)
+  getCurrentUserPromise(): Promise<User | null> {
+    return new Promise((resolve, reject) => {
+      onAuthStateChanged(
+        auth,
+        (user) => resolve(user),
+        (error) => reject(error)
+      );
+    });
+  }
 }

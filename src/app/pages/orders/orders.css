@@ -1,0 +1,91 @@
+.container {
+  max-width: 1200px;
+}
+
+/* 🔥 BANNER */
+.order-banner {
+  height: 180px;
+  border-radius: 16px;
+background: url('/assets/banner.jpg');
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 30px;
+}
+
+.banner-overlay h2 {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* 🔥 SEARCH + SORT */
+.search-box {
+  min-width: 260px;
+  border-radius: 10px;
+}
+
+.sort-box {
+  width: 200px;
+  border-radius: 10px;
+}
+
+/* 🔥 TABLE */
+.premium-table {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+tbody tr {
+  transition: 0.2s;
+}
+
+tbody tr:hover {
+  background: #f8f9ff;
+}
+
+/* 🔥 BADGE */
+.badge {
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+
+/* 🔥 ITEM GRID */
+.items-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.item-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  width: 250px;
+  transition: 0.2s;
+}
+
+.item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+}
+
+.item-card img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}

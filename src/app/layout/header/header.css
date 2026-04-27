@@ -1,0 +1,155 @@
+/* 🔷 NAVBAR */
+.custom-navbar {
+  background: linear-gradient(135deg, #1f1f1f, #2c2c2c);
+  padding: 10px 20px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 🖼️ LOGO */
+.logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* 🏷️ BRAND */
+.brand-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* 🔘 ICON BUTTON */
+.icon-btn {
+  background: #ffffff15;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: white;
+  transition: 0.3s;
+}
+
+.icon-btn:hover {
+  background: #ffffff30;
+}
+
+/* 🔴 NOTIFICATION BADGE */
+.notif-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: red;
+  color: white;
+  font-size: 10px;
+  padding: 3px 6px;
+  border-radius: 50%;
+}
+
+/* 🔔 WRAPPER */
+.notification-wrapper {
+  position: relative;
+}
+
+/* 📥 DROPDOWN */
+.notif-dropdown {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: 300px;
+  background: white;
+  color: black;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  padding: 10px;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+/* HEADER */
+.dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* CLEAR BTN */
+.clear-btn {
+  border: none;
+  background: none;
+  color: #007bff;
+  font-size: 12px;
+}
+
+/* ITEM */
+.notif-item {
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.notif-item:hover {
+  background: #f1f1f1;
+}
+
+.notif-item.unread {
+  background: #e9f3ff;
+}
+
+/* TIME */
+.time {
+  color: gray;
+  font-size: 11px;
+}
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  color: gray;
+  font-size: 13px;
+}
+
+/* 👑 ADMIN BUTTON */
+.admin-btn {
+  background: #ffc107;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* 🚪 LOGOUT */
+.logout-btn {
+  background: #dc3545;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: white;
+}
+
+/* 🔥 TOAST */
+.toast-box {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: #222;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
